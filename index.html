@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureFile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>SecureFile</h1>
+    <p>File Encryption and Decryption System using AES-256-GCM</p>
+  </header>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <main>
+    <form method="post" action="/encrypt" enctype="multipart/form-data">
+      <h2>Encrypt a file</h2>
+      <label>File (max 5 MB) <input type="file" name="file" required></label>
+      <label>Password <input type="password" name="password" required minlength="8" maxlength="128"></label>
+      <label>Confirm password <input type="password" name="confirm" required minlength="8" maxlength="128"></label>
+      <button>Encrypt and download</button>
+    </form>
+    <form method="post" action="/decrypt" enctype="multipart/form-data">
+      <h2>Decrypt a file</h2>
+      <label>Encrypted .enc file <input type="file" name="file" required></label>
+      <label>Password <input type="password" name="password" required minlength="8" maxlength="128"></label>
+      <button>Decrypt and download</button>
+    </form>
+  </main>
+  <footer>Files are processed on the server and not saved by this app. A forgotten password cannot be recovered.
+  This is a student project: do not upload confidential files.</footer>
+</body>
+</html>
